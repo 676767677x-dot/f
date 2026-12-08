@@ -1,0 +1,5 @@
+  shopadmin:
+    aliases: [shopmanage]
+    description: Add, remove and edit shop items
+    permission: blixcorn.shop.admin
+    usage: /shopadmin <list|add|remove|setprice|setamount|setname|reload>

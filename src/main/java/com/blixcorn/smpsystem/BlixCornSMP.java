@@ -27,8 +27,9 @@ public final class BlixCornSMP extends JavaPlugin {
         megaSystems = new MegaSystems(this);
         GuiManager gui = new GuiManager(this);
         HomeCommand home = new HomeCommand(this, gui); EconomyCommand economy = new EconomyCommand(this); TpaCommand tpa = new TpaCommand(this);
+        ShopAdminCommand shopAdmin = new ShopAdminCommand(this);
         register("sethome", home); register("home", home); register("delhome", home); register("homes", home);
-        register("shop", new ShopCommand(this)); register("balance", economy); register("pay", economy);
+        register("shop", new ShopCommand(this)); register("shopadmin", shopAdmin); register("balance", economy); register("pay", economy);
         register("tpa", tpa); register("tpahere", tpa); register("tpaccept", tpa); register("tpdeny", tpa);
         register("menu", gui);
         for (String name : MegaSystems.COMMANDS) register(name, megaSystems);
