@@ -1,11 +1,12 @@
 name: BlixCornSMP
 main: com.blixcorn.smpsystem.BlixCornSMP
-version: 1.1.0
+version: 1.2.0
 api-version: '1.21'
 folia-supported: false
 author: 676767677x-dot
 description: A polished all-in-one SMP experience.
 commands:
+  menu: {aliases: [gui, blixcorn], description: Open the BlixCorn SMP menu}
   sethome: {description: Save a home, usage: /sethome [name]}
   home: {description: Teleport home, usage: /home [name]}
   delhome: {description: Delete a home, usage: /delhome [name]}
