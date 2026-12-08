@@ -1,29 +1,193 @@
-default-balance: 100.0
-daily-reward: 250.0
-max-homes: 10
-tpa-expire-seconds: 60
-shop-items:
-  - material: OAK_LOG
-    name: "&aOak Log"
-    buy: 20
-    sell: 5
-  - material: COBBLESTONE
-    name: "&7Cobblestone"
-    buy: 10
-    sell: 2
-  - material: IRON_INGOT
-    name: "&fIron Ingot"
-    buy: 100
-    sell: 25
-  - material: DIAMOND
-    name: "&bDiamond"
-    buy: 1000
-    sell: 300
-  - material: GOLDEN_APPLE
-    name: "&6Golden Apple"
-    buy: 250
-    sell: 100
-  - material: BREAD
-    name: "&eBread"
-    buy: 30
-    sell: 8
+server-name: "&8[&6BlixCorn SMP&8]"
+plugin-prefix: "&8&l[&6BlixCorn&8&l] "
+join-message-enabled: true
+join-message: "&8[&a+&8] &f{player}"
+quit-message-enabled: true
+quit-message: "&8[&c-&8] &f{player}"
+death-message-enabled: false
+
+language:
+  players-only: "&cPlayers only."
+  no-permission: "&cYou do not have permission."
+  unknown-player: "&cPlayer not found or offline."
+  unknown-command: "&cUnknown command."
+
+homes:
+  max-homes: 10
+  default-name: "home"
+  save-message: "&aHome &e{name} &asaved!"
+  delete-message: "&cHome &e{name} &cdeleted."
+  teleport-message: "&aTeleported to &e{name}&a."
+  unknown-home-message: "&cUnknown home: &e{name}"
+  limit-message: "&cYou reached the maximum home limit."
+  invalid-name-message: "&cHome names may contain 1-24 letters, numbers, _ or -."
+
+economy:
+  default-balance: 100.0
+  currency-name: "Coins"
+  balance-format: "&6Balance: &e{amount}"
+  pay-format: "&aSent &e{amount} &ato &f{player}"
+  receive-format: "&aReceived &e{amount} &afrom &f{player}"
+  invalid-amount-message: "&cInvalid amount."
+  insufficient-funds-message: "&cYou do not have enough money."
+  self-pay-message: "&cYou cannot pay yourself."
+
+tpa:
+  expire-seconds: 60
+  sent-message: "&aTeleport request sent to &e{player}&a."
+  target-message: "&e{player} &awants to teleport."
+  tpahere-message: "&e{player} &awants you to teleport to them."
+  expired-message: "&cNo pending teleport request."
+  denied-requester-message: "&cYour teleport request was denied."
+  accepted-requester-message: "&aYour teleport request was accepted."
+  denied-target-message: "&cTeleport request denied."
+
+shop:
+  title: "&8&lBLIXCORN &7» &6Shop"
+  size: 54
+  frame-material: "BLACK_STAINED_GLASS_PANE"
+  confirm-purchases: false
+  buy-left-click: true
+  sell-right-click: true
+  bought-message: "&aBought &e{amount}x {item} &afor &e{price}"
+  sold-message: "&aSold &e{amount}x {item} &afor &e{price}"
+  no-funds-message: "&cYou do not have enough money."
+  no-items-message: "&cYou do not have enough of this item."
+  categories:
+    materials:
+      name: "&6&lMaterials"
+      icon: "IRON_INGOT"
+    building:
+      name: "&a&lBuilding"
+      icon: "BRICKS"
+    combat:
+      name: "&c&lCombat"
+      icon: "DIAMOND_SWORD"
+    food:
+      name: "&e&lFood"
+      icon: "GOLDEN_APPLE"
+  items:
+    - material: OAK_LOG
+      category: building
+      name: "&aOak Log"
+      buy: 20
+      sell: 5
+      amount: 1
+    - material: COBBLESTONE
+      category: building
+      name: "&7Cobblestone"
+      buy: 10
+      sell: 2
+      amount: 1
+    - material: BRICKS
+      category: building
+      name: "&cBricks"
+      buy: 30
+      sell: 7
+      amount: 1
+    - material: IRON_INGOT
+      category: materials
+      name: "&fIron Ingot"
+      buy: 100
+      sell: 25
+      amount: 1
+    - material: GOLD_INGOT
+      category: materials
+      name: "&6Gold Ingot"
+      buy: 180
+      sell: 45
+      amount: 1
+    - material: DIAMOND
+      category: materials
+      name: "&bDiamond"
+      buy: 1000
+      sell: 300
+      amount: 1
+    - material: DIAMOND_SWORD
+      category: combat
+      name: "&bDiamond Sword"
+      buy: 2400
+      sell: 600
+      amount: 1
+    - material: SHIELD
+      category: combat
+      name: "&eShield"
+      buy: 450
+      sell: 120
+      amount: 1
+    - material: GOLDEN_APPLE
+      category: food
+      name: "&6Golden Apple"
+      buy: 250
+      sell: 100
+      amount: 1
+    - material: BREAD
+      category: food
+      name: "&eBread"
+      buy: 30
+      sell: 8
+      amount: 1
+
+daily:
+  reward: 250.0
+  cooldown-hours: 24
+  claimed-message: "&cYou already claimed today's reward."
+  reward-message: "&6Daily reward: &e{amount}"
+
+kit:
+  cooldown-hours: 24
+  starter:
+    claimed-message: "&cYou already claimed this kit."
+    success-message: "&aStarter kit claimed!"
+    items:
+      - material: STONE_SWORD
+        amount: 1
+      - material: STONE_PICKAXE
+        amount: 1
+      - material: BREAD
+        amount: 16
+      - material: TORCH
+        amount: 16
+
+rtp:
+  cooldown-seconds: 300
+  radius: 4000
+  attempts: 20
+  cooldown-message: "&cPlease wait before using RTP again."
+  success-message: "&aRandomly teleported!"
+  failed-message: "&cNo safe location found. Try again."
+
+rewards:
+  kit-enabled: true
+  daily-enabled: true
+
+warp:
+  name-regex: "[A-Za-z0-9_-]{1,24}"
+  invalid-name-message: "&cInvalid warp name."
+  set-success-message: "&aWarp &e{name} &acreated."
+  delete-success-message: "&aWarp &e{name} &adeleted."
+  not-found-message: "&cWarp not found: &e{name}"
+  teleport-message: "&aTeleported to &e{name}&a."
+
+weather:
+  sun-message: "&eWeather cleared."
+  rain-message: "&bRain started."
+
+rules:
+  title: "&6&lSERVER RULES"
+  lines:
+    - "&e1. Respect every player."
+    - "&e2. No cheating or exploits."
+    - "&e3. Do not grief or steal."
+    - "&e4. Have fun!"
+
+gui:
+  enabled: true
+  prefix: "&8&lBLIXCORN &7» "
+  frame-material: "BLACK_STAINED_GLASS_PANE"
+  title-main: "&6&lMain Menu"
+  title-homes: "&c&lMy Homes"
+  title-travel: "&b&lTravel"
+  title-shop: "&6&lShop"
+  title-player: "&d&lPlayers"
+  title-utilities: "&a&lUtilities"
