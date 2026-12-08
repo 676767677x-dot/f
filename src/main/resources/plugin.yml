@@ -1,18 +1,33 @@
 name: BlixCornSMP
 main: com.blixcorn.smpsystem.BlixCornSMP
-version: 1.2.0
+version: 2.0.0
 api-version: '1.21'
-folia-supported: false
 author: 676767677x-dot
-description: A polished all-in-one SMP experience.
+description: All-in-one configurable Paper SMP plugin
+softdepend: [Vault, PlaceholderAPI]
 commands:
-  menu: {aliases: [gui, blixcorn], description: Open the BlixCorn SMP menu}
+  menu: {aliases: [gui, blixcorn], description: Open the main menu}
   sethome: {description: Save a home, usage: /sethome [name]}
-  home: {description: Teleport home, usage: /home [name]}
-  delhome: {description: Delete a home, usage: /delhome [name]}
-  homes: {description: List your homes}
-  shop: {description: Open the SMP shop}
+  home: {description: Open homes or teleport, usage: /home [name]}
+  delhome: {description: Delete a home, usage: /delhome <name>}
+  homes: {description: Open the homes menu}
+  shop: {description: Open the shop}
+  sell: {description: Open the sell menu}
   balance: {aliases: [bal, money], description: Check your balance}
+  pay: {description: Pay a player, usage: /pay <player> <amount>}
+  eco: {description: Manage player balances, permission: blixcorn.economy.admin}
+  bounty: {description: Place a bounty, usage: /bounty <player> <amount>}
+  bounties: {description: View active bounties}
+  shards: {description: Check or manage shards}
+  leaderboard: {aliases: [top], description: View leaderboards}
+  team: {description: Create or manage teams}
+  afk: {description: Toggle AFK status}
+  keyall: {description: Give all online players a reward, permission: blixcorn.keyall}
+  clearlag: {description: Remove dropped items and XP orbs, permission: blixcorn.clearlag}
+  profile: {description: View a player profile}
+  settings: {description: Open personal settings}
+  statswipe: {description: Reset an online player's statistics, permission: blixcorn.statswipe}
+  amethyst: {description: Receive an amethyst item, permission: blixcorn.amethyst}
   pay: {description: Pay a player, usage: /pay <player> <amount>}
   tpa: {description: Request to teleport to a player}
   tpahere: {description: Ask a player to teleport to you}
@@ -21,7 +36,7 @@ commands:
   spawn: {description: Teleport to spawn}
   setspawn: {description: Set the server spawn, permission: blixcorn.admin}
   back: {description: Return to your last death location}
-  warp: {description: Teleport to a warp, usage: /warp <name>}
+  warp: {description: Teleport to a warp}
   setwarp: {description: Create a warp, permission: blixcorn.admin}
   delwarp: {description: Delete a warp, permission: blixcorn.admin}
   warps: {description: List warps}
@@ -35,12 +50,12 @@ commands:
   trash: {description: Open a disposal menu}
   kit: {description: Claim the starter kit}
   daily: {description: Claim your daily reward}
-  rtp: {description: Teleport to a random safe location}
+  rtp: {description: Random teleport}
   near: {description: Find nearby players}
-  ping: {description: Check your latency}
-  repair: {description: Repair the held item, permission: blixcorn.repair}
+  ping: {description: Check your ping}
+  repair: {description: Repair the held item}
   hat: {description: Wear the held item as a hat}
-  ptime: {description: Set your personal time}
-  sun: {description: Clear the weather, permission: blixcorn.admin}
-  rain: {description: Start rain, permission: blixcorn.admin}
+  ptime: {description: Set personal time}
+  sun: {description: Clear weather}
+  rain: {description: Start rain}
   rules: {description: Show server rules}
