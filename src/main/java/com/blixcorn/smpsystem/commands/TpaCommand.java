@@ -7,42 +7,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-public class TpaCommand implements CommandExecutor {
-    private final BlixCornSMP plugin;
-
-    public TpaCommand(BlixCornSMP plugin) { this.plugin = plugin; }
-
-    @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!(sender instanceof Player player)) { sender.sendMessage(plugin.message(plugin.getConfigString("language.players-only"))); return true; }
-        String name = command.getName().toLowerCase();
-        if (name.equals("tpaccept") || name.equals("tpdeny")) {
-            BlixCornSMP.TpaRequest request = plugin.getTpaRequests().get(player.getUniqueId());
-            if (request == null || request.expiresAt() < System.currentTimeMillis()) {
-                plugin.getTpaRequests().remove(player.getUniqueId());
-                player.sendMessage(plugin.message(plugin.getConfigString("tpa.expired-message"))); return true;
-            }
-            Player requester = Bukkit.getPlayer(request.requester()); plugin.getTpaRequests().remove(player.getUniqueId());
-            if (requester == null) { player.sendMessage(plugin.message(plugin.getConfigString("language.unknown-player"))); return true; }
-            if (name.equals("tpdeny")) {
-                player.sendMessage(plugin.message(plugin.getConfigString("tpa.denied-target-message")));
-                requester.sendMessage(plugin.message(plugin.getConfigString("tpa.denied-requester-message"))); return true;
-            }
-            if (request.here()) requester.teleport(player); else player.teleport(requester);
-            player.sendMessage(plugin.message(plugin.getConfigString("tpa.accepted-requester-message")));
-            requester.sendMessage(plugin.message(plugin.getConfigString("tpa.accepted-requester-message"))); return true;
-        }
-
-        if (args.length != 1) { player.sendMessage(plugin.message("&cUsage: /" + name + " <player>")); return true; }
-        Player target = Bukkit.getPlayer(args[0]);
-        if (target == null) { player.sendMessage(plugin.message(plugin.getConfigString("language.unknown-player"))); return true; }
-        if (target.equals(player)) { player.sendMessage(plugin.message("&cYou cannot request yourself.")); return true; }
-
-        long seconds = plugin.getConfig().getLong("tpa.expire-seconds", 60);
-        plugin.getTpaRequests().put(target.getUniqueId(), new BlixCornSMP.TpaRequest(player.getUniqueId(), target.getUniqueId(), name.equals("tpahere"), System.currentTimeMillis() + seconds * 1000L));
-        player.sendMessage(plugin.message(plugin.getConfigString("tpa.sent-message").replace("{player}", target.getName())));
-        String targetMessage = name.equals("tpahere") ? plugin.getConfigString("tpa.tpahere-message") : plugin.getConfigString("tpa.target-message");
-        target.sendMessage(plugin.message(targetMessage.replace("{player}", player.getName())));
-        target.sendMessage(plugin.message("&7Use &a/tpaccept &7or &c/tpdeny"));
-        return true;
-    }
+public final class TpaCommand implements CommandExecutor {
+    private final BlixCornSMP plugin; public TpaCommand(BlixCornSMP plugin){this.plugin=plugin;}
+    @Override public boolean onCommand(CommandSender sender,Command command,String label,String[] args){if(!(sender instanceof Player p)){sender.sendMessage("Players only.");return true;}String name=command.getName().toLowerCase();if(name.equals("tpaccept")||name.equals("tpdeny")){BlixCornSMP.TpaRequest r=plugin.getTpaRequests().get(p.getUniqueId());if(r==null||r.expiresAt()<System.currentTimeMillis()){plugin.getTpaRequests().remove(p.getUniqueId());p.sendMessage("No pending request.");return true;}Player requester=Bukkit.getPlayer(r.requester());plugin.getTpaRequests().remove(p.getUniqueId());if(requester==null){p.sendMessage("Requester offline.");return true;}if(name.equals("tpdeny")){p.sendMessage("Request denied.");requester.sendMessage("Your request was denied.");return true;}if(r.here())requester.teleport(p);else p.teleport(requester);p.sendMessage("Teleport request accepted.");requester.sendMessage("Teleport request accepted.");return true;}if(args.length!=1){p.sendMessage("Usage: /"+name+" <player>");return true;}Player target=Bukkit.getPlayerExact(args[0]);if(target==null||target.equals(p)){p.sendMessage("Invalid player.");return true;}long seconds=plugin.getConfig().getLong("tpa.expire-seconds",60);plugin.getTpaRequests().put(target.getUniqueId(),new BlixCornSMP.TpaRequest(p.getUniqueId(),target.getUniqueId(),name.equals("tpahere"),System.currentTimeMillis()+seconds*1000L));p.sendMessage("Teleport request sent.");target.sendMessage(p.getName()+" sent a teleport request. Use /tpaccept or /tpdeny.");return true;}
 }

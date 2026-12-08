@@ -1,87 +1,61 @@
 name: BlixCornSMP
 main: com.blixcorn.smpsystem.BlixCornSMP
-version: 2.1.0
+version: 2.1.1
 api-version: '1.21'
 author: 676767677x-dot
 description: All-in-one configurable Paper SMP plugin
 softdepend: [Vault, PlaceholderAPI]
 commands:
-  menu: {aliases: [gui, blixcorn], description: Open the player menu}
-  smpadmin: {aliases: [adminmenu], description: Open the admin control GUI, permission: blixcorn.admin.gui}
-  sethome: {description: Save a home, usage: /sethome [name]}
-  home: {description: Open homes or teleport, usage: /home [name]}
-  delhome: {description: Delete a home, usage: /delhome <name>}
-  homes: {description: Open the homes menu}
-  shop: {description: Open the categorized shop}
-  shopadmin: {aliases: [shopmanage], description: Manage shop entries, permission: blixcorn.shop.admin}
-  sell: {description: Open the sell menu}
-  balance: {aliases: [bal, money], description: Check your balance}
-  pay: {description: Pay a player, usage: /pay <player> <amount>}
-  eco: {description: Manage player balances, permission: blixcorn.economy.admin}
-  bounty: {description: Place a bounty, usage: /bounty <player> <amount>}
-  bounties: {description: View active bounties}
-  shards: {description: Check or manage shards}
-  leaderboard: {aliases: [top], description: View leaderboards}
-  team: {description: Manage teams}
-  afk: {description: Toggle AFK status}
-  keyall: {description: Reward all online players, permission: blixcorn.keyall}
-  clearlag: {description: Clear item entities, permission: blixcorn.clearlag}
-  profile: {description: View a player profile}
-  settings: {description: Open personal settings}
-  statswipe: {description: Reset an online player's stats, permission: blixcorn.statswipe}
-  amethyst: {description: Claim an amethyst relic, permission: blixcorn.amethyst}
-  tpa: {description: Request teleport to a player}
-  tpahere: {description: Ask a player to teleport to you}
-  tpaccept: {description: Accept a teleport request}
-  tpdeny: {description: Deny a teleport request}
-  spawn: {description: Teleport to spawn}
+  menu: {aliases: [gui, blixcorn], description: Open player menu}
+  smpadmin: {aliases: [adminmenu], description: Open admin control panel, permission: blixcorn.admin.gui}
+  sethome: {description: Save a home}
+  home: {description: Open homes or teleport}
+  delhome: {description: Delete a home}
+  homes: {description: Open homes}
+  shop: {description: Open shop}
+  shopadmin: {aliases: [shopmanage], description: Manage shop, permission: blixcorn.shop.admin}
+  sell: {description: Open sell menu}
+  balance: {aliases: [bal, money], description: Check balance}
+  pay: {description: Pay a player}
+  eco: {description: Manage economy, permission: blixcorn.economy.admin}
+  bounty: {description: Place bounty}
+  bounties: {description: List bounties}
+  shards: {description: View shards}
+  leaderboard: {aliases: [top], description: Leaderboard}
+  team: {description: Manage team}
+  afk: {description: Toggle AFK}
+  keyall: {description: Reward online players, permission: blixcorn.keyall}
+  clearlag: {description: Clear entities, permission: blixcorn.clearlag}
+  profile: {description: View profile}
+  settings: {description: Player settings}
+  statswipe: {description: Reset stats, permission: blixcorn.statswipe}
+  amethyst: {description: Claim relic, permission: blixcorn.amethyst}
+  tpa: {description: TPA request}
+  tpahere: {description: TPA here request}
+  tpaccept: {description: Accept TPA}
+  tpdeny: {description: Deny TPA}
+  spawn: {description: Spawn}
   setspawn: {description: Set spawn, permission: blixcorn.admin}
-  back: {description: Return to death location}
-  warp: {description: Teleport to a warp}
-  setwarp: {description: Create a warp, permission: blixcorn.admin}
-  delwarp: {description: Delete a warp, permission: blixcorn.admin}
+  back: {description: Back to death}
+  warp: {description: Warp}
+  setwarp: {description: Set warp, permission: blixcorn.admin}
+  delwarp: {description: Delete warp, permission: blixcorn.admin}
   warps: {description: List warps}
-  msg: {aliases: [tell, whisper], description: Send a private message}
-  reply: {aliases: [r], description: Reply to a message}
-  feed: {description: Refill hunger, permission: blixcorn.feed}
-  heal: {description: Restore health, permission: blixcorn.heal}
-  fly: {description: Toggle flight, permission: blixcorn.fly}
-  enderchest: {aliases: [ec], description: Open ender chest}
-  craft: {aliases: [workbench], description: Open crafting}
-  trash: {description: Open disposal menu}
-  kit: {description: Claim starter kit}
-  daily: {description: Claim daily reward}
+  feed: {description: Feed, permission: blixcorn.feed}
+  heal: {description: Heal, permission: blixcorn.heal}
+  fly: {description: Fly, permission: blixcorn.fly}
   rtp: {description: Random teleport}
-  near: {description: Find nearby players}
-  ping: {description: Check ping}
-  repair: {description: Repair held item, permission: blixcorn.repair}
-  hat: {description: Wear item as hat}
-  ptime: {description: Set personal time}
-  sun: {description: Clear weather}
-  rain: {description: Start rain}
-  rules: {description: Show server rules}
+  rules: {description: Rules}
 permissions:
-  blixcorn.admin:
-    description: Full plugin administration
-    default: op
-    children:
-      blixcorn.admin.gui: true
-      blixcorn.shop.admin: true
-      blixcorn.economy.admin: true
-      blixcorn.shards.admin: true
-      blixcorn.keyall: true
-      blixcorn.clearlag: true
-      blixcorn.statswipe: true
-      blixcorn.amethyst: true
-  blixcorn.admin.gui: {description: Open the BlixCorn admin GUI, default: op}
-  blixcorn.shop.admin: {description: Manage shop items and categories, default: op}
-  blixcorn.economy.admin: {description: Manage balances, default: op}
+  blixcorn.admin: {description: Full plugin admin, default: op, children: {blixcorn.admin.gui: true, blixcorn.shop.admin: true, blixcorn.economy.admin: true, blixcorn.shards.admin: true, blixcorn.keyall: true, blixcorn.clearlag: true, blixcorn.statswipe: true, blixcorn.amethyst: true}}
+  blixcorn.admin.gui: {description: Open admin GUI, default: op}
+  blixcorn.shop.admin: {description: Manage shop, default: op}
+  blixcorn.economy.admin: {description: Manage economy, default: op}
   blixcorn.shards.admin: {description: Manage shards, default: op}
-  blixcorn.keyall: {description: Run key-all rewards, default: op}
-  blixcorn.clearlag: {description: Run clear lag, default: op}
-  blixcorn.statswipe: {description: Wipe player stats, default: op}
-  blixcorn.amethyst: {description: Claim amethyst tool, default: op}
-  blixcorn.feed: {description: Use feed, default: op}
-  blixcorn.heal: {description: Use heal, default: op}
-  blixcorn.fly: {description: Use fly, default: op}
-  blixcorn.repair: {description: Use repair, default: op}
+  blixcorn.keyall: {description: Key-all, default: op}
+  blixcorn.clearlag: {description: Clear lag, default: op}
+  blixcorn.statswipe: {description: Reset stats, default: op}
+  blixcorn.amethyst: {description: Claim amethyst, default: op}
+  blixcorn.feed: {description: Feed, default: op}
+  blixcorn.heal: {description: Heal, default: op}
+  blixcorn.fly: {description: Fly, default: op}
