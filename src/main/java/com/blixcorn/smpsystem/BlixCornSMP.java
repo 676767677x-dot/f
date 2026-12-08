@@ -22,13 +22,14 @@ public final class BlixCornSMP extends JavaPlugin {
 
     @Override public void onEnable() {
         saveDefaultConfig(); dataFile = new File(getDataFolder(), "data.yml"); loadData();
-        HomeCommand home = new HomeCommand(this); EconomyCommand economy = new EconomyCommand(this); TpaCommand tpa = new TpaCommand(this);
+        GuiManager gui = new GuiManager(this);
+        HomeCommand home = new HomeCommand(this, gui); EconomyCommand economy = new EconomyCommand(this); TpaCommand tpa = new TpaCommand(this);
         ShopListener shopListener = new ShopListener(this);
         register("sethome", home); register("home", home); register("delhome", home); register("homes", home);
         register("shop", new ShopCommand(this)); register("balance", economy); register("pay", economy);
         register("tpa", tpa); register("tpahere", tpa); register("tpaccept", tpa); register("tpdeny", tpa);
         SystemCommand systems = new SystemCommand(this); for (String command : SystemCommand.COMMANDS) register(command, systems);
-        GuiManager gui = new GuiManager(this); register("menu", gui);
+        register("menu", gui);
         getServer().getPluginManager().registerEvents(shopListener, this);
         getServer().getPluginManager().registerEvents(systems, this);
         getServer().getPluginManager().registerEvents(gui, this);

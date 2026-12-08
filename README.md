@@ -1,14 +1,12 @@
 # BlixCornSMP
 
-A polished Paper SMP plugin for Minecraft 1.21.x, with an interactive menu hub.
+A polished Paper SMP plugin for Minecraft 1.21.x, with an Arabic interactive menu hub.
 
 ## GUI
-- `/menu` (aliases `/gui`, `/blixcorn`) opens the main hub.
-- Click through homes, warps, online player teleport requests, shop, profile, and quick utilities.
-- Paginated home, warp, and player menus; menu clicks and drags are safely locked to prevent item theft.
-
-## Systems
-Homes, shop, balance/pay, TPA, spawn/back/warps/RTP, private messages, feed/heal/fly, ender chest, crafting, trash, starter kit, daily reward, nearby players, ping, repair, hat, personal time, weather, and rules.
+- `/menu` opens the main hub. `/home` and `/homes` open the homes menu; `/home <name>` still teleports directly.
+- Homes are shown as clickable beds with world and coordinates. Left-click teleports; right-click deletes. Use the sign button to save a new home with an automatic name.
+- Separate menus for travel, warps, online players/TPA requests, wallet/shop, profile, player utilities, and server information.
+- Paginated lists and locked menu inventories prevent moving menu items into player inventory.
 
 ## Build
 Requires Java 21 and Maven. Run `mvn clean package`, then install `target/BlixCornSMP.jar` in a Paper 1.21.x server's `plugins` folder.
