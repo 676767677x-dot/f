@@ -6,13 +6,39 @@ language:
   unknown-player: "&cPlayer not found or offline."
   unknown-command: "&cUnknown command."
 homes:
+  enabled: true
   max-homes: 10
   default-name: home
-  save-message: "&aHome &e{name} &asaved!"
-  delete-message: "&cHome &e{name} &cdeleted."
-  teleport-message: "&aTeleported to &e{name}&a."
-  unknown-home-message: "&cUnknown home: &e{name}"
-  limit-message: "&cYou reached the maximum home limit."
+shop:
+  title: "&8&lBLIXCORN &7» &6Shop"
+  size: 54
+  frame-material: BLACK_STAINED_GLASS_PANE
+  buy-left-click: true
+  sell-right-click: true
+  categories: [Building, Materials, Food, Combat, General]
+  category-names:
+    building: "&a&lBuilding"
+    materials: "&b&lMaterials"
+    food: "&e&lFood"
+    combat: "&c&lCombat"
+    general: "&7&lGeneral"
+  category-icons:
+    building: BRICKS
+    materials: IRON_INGOT
+    food: GOLDEN_APPLE
+    combat: DIAMOND_SWORD
+    general: CHEST
+  bought-message: "&aBought &e{amount}x {item} &afor &e{price}"
+  sold-message: "&aSold &e{amount}x {item} &afor &e{price}"
+  no-funds-message: "&cYou do not have enough money."
+  no-items-message: "&cYou do not have enough of this item."
+  items:
+    - {material: OAK_LOG, category: Building, name: "&aOak Log", buy: 20, sell: 5, amount: 1}
+    - {material: COBBLESTONE, category: Building, name: "&7Cobblestone", buy: 10, sell: 2, amount: 1}
+    - {material: IRON_INGOT, category: Materials, name: "&fIron Ingot", buy: 100, sell: 25, amount: 1}
+    - {material: DIAMOND, category: Materials, name: "&bDiamond", buy: 1000, sell: 300, amount: 1}
+    - {material: GOLDEN_APPLE, category: Food, name: "&6Golden Apple", buy: 250, sell: 100, amount: 1}
+    - {material: BREAD, category: Food, name: "&eBread", buy: 30, sell: 8, amount: 1}
 economy:
   default-balance: 100.0
   currency-name: Coins
@@ -22,60 +48,12 @@ economy:
   invalid-amount-message: "&cInvalid amount."
   insufficient-funds-message: "&cYou do not have enough money."
   self-pay-message: "&cYou cannot pay yourself."
-shop:
-  title: "&8&lBLIXCORN &7» &6Shop"
-  size: 54
-  frame-material: BLACK_STAINED_GLASS_PANE
-  buy-left-click: true
-  sell-right-click: true
-  bought-message: "&aBought &e{amount}x {item} &afor &e{price}"
-  sold-message: "&aSold &e{amount}x {item} &afor &e{price}"
-  no-funds-message: "&cYou do not have enough money."
-  no-items-message: "&cYou do not have enough of this item."
-  items:
-    - {material: OAK_LOG, category: Building, name: "&aOak Log", buy: 20, sell: 5, amount: 1}
-    - {material: COBBLESTONE, category: Building, name: "&7Cobblestone", buy: 10, sell: 2, amount: 1}
-    - {material: IRON_INGOT, category: Materials, name: "&fIron Ingot", buy: 100, sell: 25, amount: 1}
-    - {material: GOLD_INGOT, category: Materials, name: "&6Gold Ingot", buy: 180, sell: 45, amount: 1}
-    - {material: DIAMOND, category: Materials, name: "&bDiamond", buy: 1000, sell: 300, amount: 1}
-    - {material: GOLDEN_APPLE, category: Food, name: "&6Golden Apple", buy: 250, sell: 100, amount: 1}
-    - {material: BREAD, category: Food, name: "&eBread", buy: 30, sell: 8, amount: 1}
-sell-menu:
-  title: "&8&lSELL ITEMS"
-bounty:
-  enabled: true
-  minimum: 100
-  maximum: 1000000
-  claim-message: "&6You claimed &e{amount} &6for eliminating &f{player}."
-shards:
-  kill-reward: 1
-scoreboard:
-  title: "&6&lBLIXCORN SMP"
-  tab-header: "&6&lBLIXCORN SMP\n&7Welcome, &f{player}"
-  tab-footer: "&eOnline: &f{online} &8| &6Balance: &f{balance}"
-  lines:
-    - "&7&m----------------"
-    - "&fPlayer: &e{player}"
-    - "&fMoney: &6{balance}"
-    - "&fShards: &d{shards}"
-    - "&fOnline: &a{online}"
-    - "&7&m----------------"
-afk:
-  auto-after-seconds: 0
-  afk-message: "&e{player} is now AFK."
-  return-message: "&e{player} is no longer AFK."
-keyall:
-  material: TRIPWIRE_HOOK
-  amount: 1
-  name: "&6Server Key"
-  lore: "&7A reward for everyone"
-  message: "&6A key has been delivered to all online players!"
-clearlag:
-  message: "&aCleared &e{count} &aitem entities."
-amethyst-tool:
-  material: AMETHYST_SHARD
-  name: "&dAmethyst Relic"
-  lore:
-    - "&7A rare server relic."
-settings:
-  scoreboard-default: true
+bounty: {enabled: true, minimum: 100, maximum: 1000000, claim-message: "&6Bounty claimed: {amount}"}
+shards: {enabled: true, kill-reward: 1}
+teams: {enabled: true}
+rtp: {enabled: true}
+tpa: {enabled: true}
+afK: {enabled: true}
+scoreboard: {enabled: true, title: "&6&lBLIXCORN SMP", tab-header: "&6&lBLIXCORN SMP\n&7Welcome, &f{player}", tab-footer: "&eOnline: &f{online} &8| &6Balance: &f{balance}", lines: ["&fPlayer: &e{player}", "&fMoney: &6{balance}", "&fShards: &d{shards}", "&fOnline: &a{online}"]}
+placeholders: {enabled: true}
+clearlag: {enabled: true, message: "&aCleared &e{count} &aitem entities."}

@@ -1,6 +1,8 @@
 package com.blixcorn.smpsystem;
 
 import com.blixcorn.smpsystem.commands.*;
+import com.blixcorn.smpsystem.gui.AdminControlGui;
+import com.blixcorn.smpsystem.gui.ConfigurableShop;
 import com.blixcorn.smpsystem.gui.GuiManager;
 import com.blixcorn.smpsystem.listeners.ShopListener;
 import com.blixcorn.smpsystem.systems.MegaSystems;
@@ -26,23 +28,26 @@ public final class BlixCornSMP extends JavaPlugin {
         saveDefaultConfig(); dataFile = new File(getDataFolder(), "data.yml"); loadData();
         megaSystems = new MegaSystems(this);
         GuiManager gui = new GuiManager(this);
+        AdminControlGui adminGui = new AdminControlGui(this);
         HomeCommand home = new HomeCommand(this, gui); EconomyCommand economy = new EconomyCommand(this); TpaCommand tpa = new TpaCommand(this);
-        ShopAdminCommand shopAdmin = new ShopAdminCommand(this);
         register("sethome", home); register("home", home); register("delhome", home); register("homes", home);
-        register("shop", new ShopCommand(this)); register("shopadmin", shopAdmin); register("balance", economy); register("pay", economy);
+        register("shop", new ConfigurableShop(this)); register("shopadmin", new ShopAdminCommand(this)); register("balance", economy); register("pay", economy);
         register("tpa", tpa); register("tpahere", tpa); register("tpaccept", tpa); register("tpdeny", tpa);
-        register("menu", gui);
+        register("menu", gui); register("smpadmin", adminGui);
         for (String name : MegaSystems.COMMANDS) register(name, megaSystems);
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(new ShopListener(this), this);
         getServer().getPluginManager().registerEvents(megaSystems, this);
         getServer().getPluginManager().registerEvents(gui, this);
+        getServer().getPluginManager().registerEvents(adminGui, this);
+        ConfigurableShop shop = (ConfigurableShop) getCommand("shop").getExecutor();
+        getServer().getPluginManager().registerEvents(shop, this);
         megaSystems.start();
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             try { new com.blixcorn.smpsystem.integrations.BlixPlaceholders(this).register(); getLogger().info("PlaceholderAPI expansion registered."); }
             catch (LinkageError ex) { getLogger().warning("PlaceholderAPI was detected but expansion could not be loaded."); }
         }
-        getLogger().info("BlixCornSMP enabled — economy and SMP systems loaded.");
+        getLogger().info("BlixCornSMP enabled — admin GUIs and SMP systems loaded.");
     }
     private void register(String name, org.bukkit.command.CommandExecutor executor) {
         if (getCommand(name) == null) { getLogger().warning("Missing command in plugin.yml: " + name); return; }
@@ -72,11 +77,7 @@ public final class BlixCornSMP extends JavaPlugin {
         ConfigurationSection bs = data.getConfigurationSection("balances");
         if (bs != null) for (String key : bs.getKeys(false)) try { balances.put(UUID.fromString(key), bs.getDouble(key)); } catch (IllegalArgumentException ex) { getLogger().warning("Invalid balance UUID: " + key); }
         ConfigurationSection hs = data.getConfigurationSection("homes");
-        if (hs != null) for (String uuid : hs.getKeys(false)) try {
-            UUID id = UUID.fromString(uuid); ConfigurationSection ps = hs.getConfigurationSection(uuid); if (ps == null) continue;
-            Map<String, Location> map = homes.computeIfAbsent(id, k -> new HashMap<>());
-            for (String name : ps.getKeys(false)) { Location location = ps.getLocation(name); if (location != null) map.put(name, location); }
-        } catch (IllegalArgumentException ex) { getLogger().warning("Invalid homes UUID: " + uuid); }
+        if (hs != null) for (String uuid : hs.getKeys(false)) try { UUID id = UUID.fromString(uuid); ConfigurationSection ps=hs.getConfigurationSection(uuid); if(ps==null) continue; Map<String,Location> map=homes.computeIfAbsent(id,k->new HashMap<>()); for(String name:ps.getKeys(false)){Location location=ps.getLocation(name);if(location!=null)map.put(name,location);} } catch(IllegalArgumentException ex){getLogger().warning("Invalid homes UUID: "+uuid);}
     }
     public record TpaRequest(UUID requester, UUID target, boolean here, long expiresAt) {}
 }
