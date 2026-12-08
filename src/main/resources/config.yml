@@ -1,7 +1,7 @@
 default-balance: 100.0
+daily-reward: 250.0
 max-homes: 10
 tpa-expire-seconds: 60
-
 shop-items:
   - material: OAK_LOG
     name: "&aOak Log"

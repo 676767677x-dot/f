@@ -1,32 +1,45 @@
 name: BlixCornSMP
 main: com.blixcorn.smpsystem.BlixCornSMP
-version: 1.0.0
+version: 1.1.0
 api-version: '1.21'
 folia-supported: false
 author: 676767677x-dot
+description: A polished all-in-one SMP experience.
 commands:
-  sethome:
-    description: Set a home
-    usage: /sethome [name]
-  home:
-    description: Teleport to a home
-    usage: /home [name]
-  delhome:
-    description: Delete a home
-    usage: /delhome [name]
-  homes:
-    description: List all homes
-  shop:
-    description: Open the SMP shop
-  balance:
-    aliases: [bal, money]
-  pay:
-    description: Transfer money
-  tpa:
-    description: Request teleport to a player
-  tpahere:
-    description: Request a player to teleport to you
-  tpaccept:
-    description: Accept a teleport request
-  tpdeny:
-    description: Deny a teleport request
+  sethome: {description: Save a home, usage: /sethome [name]}
+  home: {description: Teleport home, usage: /home [name]}
+  delhome: {description: Delete a home, usage: /delhome [name]}
+  homes: {description: List your homes}
+  shop: {description: Open the SMP shop}
+  balance: {aliases: [bal, money], description: Check your balance}
+  pay: {description: Pay a player, usage: /pay <player> <amount>}
+  tpa: {description: Request to teleport to a player}
+  tpahere: {description: Ask a player to teleport to you}
+  tpaccept: {description: Accept a teleport request}
+  tpdeny: {description: Deny a teleport request}
+  spawn: {description: Teleport to spawn}
+  setspawn: {description: Set the server spawn, permission: blixcorn.admin}
+  back: {description: Return to your last death location}
+  warp: {description: Teleport to a warp, usage: /warp <name>}
+  setwarp: {description: Create a warp, permission: blixcorn.admin}
+  delwarp: {description: Delete a warp, permission: blixcorn.admin}
+  warps: {description: List warps}
+  msg: {aliases: [tell, whisper], description: Send a private message}
+  reply: {aliases: [r], description: Reply to a private message}
+  feed: {description: Refill hunger, permission: blixcorn.feed}
+  heal: {description: Restore health, permission: blixcorn.heal}
+  fly: {description: Toggle flight, permission: blixcorn.fly}
+  enderchest: {aliases: [ec], description: Open your ender chest}
+  craft: {aliases: [workbench], description: Open a crafting table}
+  trash: {description: Open a disposal menu}
+  kit: {description: Claim the starter kit}
+  daily: {description: Claim your daily reward}
+  rtp: {description: Teleport to a random safe location}
+  near: {description: Find nearby players}
+  ping: {description: Check your latency}
+  repair: {description: Repair the held item, permission: blixcorn.repair}
+  hat: {description: Wear the held item as a hat}
+  ptime: {description: Set your personal time}
+  sun: {description: Clear the weather, permission: blixcorn.admin}
+  rain: {description: Start rain, permission: blixcorn.admin}
+  rules: {description: Show server rules}
