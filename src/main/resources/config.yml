@@ -1,0 +1,29 @@
+default-balance: 100.0
+max-homes: 10
+tpa-expire-seconds: 60
+
+shop-items:
+  - material: OAK_LOG
+    name: "&aOak Log"
+    buy: 20
+    sell: 5
+  - material: COBBLESTONE
+    name: "&7Cobblestone"
+    buy: 10
+    sell: 2
+  - material: IRON_INGOT
+    name: "&fIron Ingot"
+    buy: 100
+    sell: 25
+  - material: DIAMOND
+    name: "&bDiamond"
+    buy: 1000
+    sell: 300
+  - material: GOLDEN_APPLE
+    name: "&6Golden Apple"
+    buy: 250
+    sell: 100
+  - material: BREAD
+    name: "&eBread"
+    buy: 30
+    sell: 8
